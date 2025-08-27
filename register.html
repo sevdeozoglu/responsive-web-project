@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Scoop-a-licious | Register</title>
+    
+        <!-- FontAwesome CDN -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+        <!-- Bootstrap CSS (önce gelir) -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+        <!-- Senin kendi CSS'in (en son gelir ki her şeyi override edebilsin) -->
+        <link rel="stylesheet" href="css/styles.css">
+    
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </head>
+<body class="register-page">
+
+      <!-- ================= HEADER ================= -->
+  <header>
+    <!-- Navigation bar with logo and menu -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #FF6B81;">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="images/logo.PNG" alt="Scoop-a-licious Logo" class="site-logo me-2">
+          
+        </a>
+        
+        <!-- Responsive menu toggle button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Navigation links -->
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="flavors.html">Flavors</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="club.html">Scoop Club</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="event.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center">
+              <a class="btn join-btn" href="register.html">Join Now!</a>
+            </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+      <main>
+        <section class="container my-5">
+          <div class="row justify-content-center align-items-start">
+            
+            <div class="col-lg-6 mb-4 mb-lg-0">
+              <section class="scoop-info-banner p-4 rounded-4 fade-in h-100">
+                <h2 class="mb-4">Why Join the Scoop Club?</h2>
+                <div class="info-card-grid">
+                  <div class="info-card">
+                    <h3>🎂 Birthday Perks</h3>
+                    <p>Celebrate your birthday with free scoops and surprises!</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>🧁 Secret Flavors</h3>
+                    <p>Get early access to exclusive flavors only for members.</p>
+                  </div>
+                  <div class="info-card">
+                    <h3>💌 Monthly Treats</h3>
+                    <p>Receive special discounts and offers every month.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+      
+            <div class="col-lg-6">
+              <div class="card p-4 shadow rounded-4">
+                <h2 class="text-center mb-4">Create an Account</h2>
+                <form>
+                  <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Full Name" required>
+                  </div>
+                  <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Email Address" required>
+                  </div>
+                  <div class="mb-3">
+                    <input type="tel" class="form-control" placeholder="Phone Number (optional)">
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="date" class="form-control" id="birthday" required>
+                    <label for="birthday">Birthday</label>
+                  </div>
+                  <div class="mb-3">
+                    <select class="form-select">
+                      <option value="">Select Favorite Flavor</option>
+                      <option value="chocolate">Chocolate Bliss</option>
+                      <option value="strawberry">Strawberry Dream</option>
+                      <option value="mint">Mint Delight</option>
+                      <option value="hazelnut">Hazelnut Crunch</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <input type="password" class="form-control" placeholder="Password" required>
+                  </div>
+                  <div class="mb-3">
+                    <input type="password" class="form-control" placeholder="Confirm Password" required>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="terms" required>
+                    <label class="form-check-label" for="terms">
+                      I agree to the Terms & Privacy Policy
+                    </label>
+                  </div>
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Let's Get Scooping!</button>
+                  </div>
+                </form>
+      
+                <!-- Sign In Link -->
+                <p class="text-center mt-4">
+                  Already have an account?
+                  <a href="club.html" class="btn btn-outline-primary ms-2">Sign In</a>
+                </p>
+              </div>
+            </div>
+      
+          </div>
+        </section>
+      </main>
+
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
+    
+    const appearOptions = {
+      threshold: 0.3
+    };
+    
+    const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          return;
+        } else {
+          entry.target.classList.add('show');
+          appearOnScroll.unobserve(entry.target);
+        }
+      });
+    }, appearOptions);
+    
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+    </script>
+
+<footer class="footer text-white py-4 mt-5">
+    <div class="container">
+
+      <div class="footer-brand text-center mb-4">
+        <img src="images/logo.PNG" alt="Scoop-a-licious Logo" class="footer-logo mb-2">
+        <h2 class="footer-title">Scoop-a-licious</h2>
+      </div>
+
+      <div class="row align-items-center text-center text-lg-start">
+        
+        <!-- Left Section -->
+        <div class="col-lg-4 mb-3 mb-lg-0">
+          <p class="mb-0">&copy; 2025 Scoop-a-licious. All rights reserved.</p>
+        </div>
+  
+        <!-- Center Links -->
+        <div class="col-lg-4 text-center">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Use</a>
+          <a href="#" class="footer-link">Contact</a>
+          <a href="#" class="footer-link">Location</a>
+          <a href="#" class="footer-link">FAQ</a>
+        </div>
+  
+        <!-- Right Social -->
+        <div class="col-lg-4 text-lg-end text-center">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+        </div>
+  
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
